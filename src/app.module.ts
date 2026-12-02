@@ -3,8 +3,9 @@ import { ConfigModule } from '@nestjs/config';
 import { PrismaModule } from './prisma/prisma.module';
 import { AuthModule } from './auth/auth.module';
 import { TasksModule } from './tasks/tasks.module';
+import { CacheModule } from '@nestjs/cache-manager';
 
 @Module({
-  imports: [ConfigModule.forRoot({ isGlobal: true }), PrismaModule, AuthModule, TasksModule]
+  imports: [CacheModule.register({isGlobal: true}) ,ConfigModule.forRoot({ isGlobal: true }), PrismaModule, AuthModule, TasksModule]
 })
 export class AppModule {}

@@ -3,6 +3,9 @@ import { PrismaService } from '../prisma/prisma.service';
 import { CreateTaskDto } from './dto/create-task.dto';
 import { QueryTasksDto } from './dto/query-tasks.dto';
 
+const DEFAULT_TAKE = 20;
+
+
 @Injectable()
 export class TasksService {
   constructor(private readonly prisma: PrismaService) {}
@@ -10,7 +13,13 @@ export class TasksService {
   // TODO (TP-5, TP-6): endpoint ini masih over-fetching (semua kolom, semua baris).
   // Lengkapi select, skip/take, dan filter done sesuai jawaban TP Anda.
   async findAll(_query: QueryTasksDto) {
-    return this.prisma.task.findMany();
+    const {skip = 0, take = DEFAULT_TAKE, done} = _query
+    return this.prisma.task.findMany({
+      where: done !== undefined ? {done:_query.done} : {},
+      orderBy : {createdAt:'desc'},
+      skip,
+      take
+    });
   }
 
   async findOne(id: string) {
